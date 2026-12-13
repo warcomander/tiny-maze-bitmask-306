@@ -1,7 +1,5 @@
-import glob,re
-p,=glob.glob('/input/*');q=open(f'/output/{p[7:-2]}out','w')
-for s in re.split('.* .*',open(p).read())[1:]:
- w=s.find('\n',1);s+='#'*w;f=1<<s.find('S');v=int(bytes(48+(c<'.')for c in s)[::-1],2)|f;d=0
- while f>>s.find('E')&1<1<f:
-  f=(f+f|f>>1|f<<w|f>>w)&~v;v|=f;d+=1
- print(d|-(f<1),file=q)
+import glob
+for m in glob.re.split('\d+ \d+\n', open(f:=glob.glob('/input/*')[0]).read())[1:]:
+ i = m.index('\n') + 1;m+='#'*i;a = 0;e=o={m.index('S')}
+ while m.index('E')not in o and o: o={n+d for n in o for d in (i, -i, 1, -1)if m[n+d]>'#'}-e;a+=1;e|=o
+ print(a if o else -1, file = open('/output/'+f[7:-2]+'out','a'))
