@@ -1,7 +1,7 @@
-from glob import*
-f,=glob('/input/*')
-t,o=open(f),open('/output/'+f[7:-2]+'out','w');next(t)
-for l in t:
- R,C=map(int,l.split());g=''.join(map(next,[t]*R));f=g.find;s=1<<f('S');x=1<<f('E');v=sum((c>'#')<<i for i,c in enumerate(g));n=0
- while s*(s^x>s):v^=s;n+=1;s=(s*2|s//2|s<<-~C|s>>-~C)&v
- print(s and n or-1,file=o)
+import glob,re
+p,=glob.glob('/input/*');q=open(f'/output/{p[7:-2]}out','w')
+for s in re.split('.* .*',open(p).read())[1:]:
+ w=s.find('\n',1);s+='#'*w;f=1<<s.find('S');v=int(bytes(48+(c<'.')for c in s)[::-1],2)|f;d=0
+ while f>>s.find('E')&1<1<f:
+  f=(f+f|f>>1|f<<w|f>>w)&~v;v|=f;d+=1
+ print(d|-(f<1),file=q)
